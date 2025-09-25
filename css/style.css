@@ -1,0 +1,753 @@
+/* * page variables  */
+:root{
+    --font-one: "Nunito", sans-serif;
+    --font-two: "Montserrat", sans-serif;
+    --sec-color:#F8F9FA;
+    --main-color:rgb(230, 95, 120);
+    scroll-padding: 72px;
+}
+/* * Scrollbar and Scrolltrack */
+::-webkit-scrollbar{
+    width: 15px;
+}
+::-webkit-scrollbar-track{
+    background-color: #eeeeee;
+}
+::-webkit-scrollbar-thumb{
+    border-radius: 20px;
+    -webkit-border-radius: 20px;
+    -moz-border-radius: 20px;
+    -ms-border-radius: 20px;
+    -o-border-radius: 20px;
+    background-color: var(--main-color);
+}
+/* * Gear */
+div.gear {
+    background-color: #2b2424;
+    position: fixed;
+    left: -8px;
+    top: 50%;
+    z-index: 1030;
+    padding: 15px;
+    border-radius: 8px;
+    -webkit-border-radius: 8px;
+    -moz-border-radius: 8px;
+    -ms-border-radius: 8px;
+    -o-border-radius: 8px;
+}
+svg.gear{
+    font-size: 22px;
+    color: white;
+    animation: gear 1.5s infinite linear;
+    -webkit-animation: gear 1.5s infinite linear;
+    transition: color 0.3s ease-in-out;
+    -webkit-transition: color 0.3s ease-in-out;
+    -moz-transition: color 0.3s ease-in-out;
+    -ms-transition: color 0.3s ease-in-out;
+    -o-transition: color 0.3s ease-in-out;
+}
+div.gear:hover svg.gear{
+    color: var(--main-color);
+}
+@keyframes gear {
+    100%{
+        transform: rotate(360deg);
+        -webkit-transform: rotate(360deg);
+        -moz-transform: rotate(360deg);
+        -ms-transform: rotate(360deg);
+        -o-transform: rotate(360deg);
+}
+}
+/* * navbar */
+body:not(:has(a[href="#home"].active)) .navbar{
+    background-color: var(--sec-color);
+    animation: navbar 0.5s forwards;
+    -webkit-animation: navbar 0.5s forwards;
+}
+.navbar button svg{
+    color: white;
+ }
+body:not(:has(a[href="#home"].active)) .navbar button svg{
+    color: black;
+}
+@keyframes navbar {
+    from {
+        transform: translateY(50px);
+        -webkit-transform: translateY(50px);
+        -moz-transform: translateY(50px);
+        -ms-transform: translateY(50px);
+        -o-transform: translateY(50px);
+        opacity: 0;
+}
+    to{
+        transform: translateY(0px);
+        -webkit-transform: translateY(0px);
+        -moz-transform: translateY(0px);
+        -ms-transform: translateY(0px);
+        -o-transform: translateY(0px);
+        opacity: 1;
+}
+}
+body:not(:has(a[href="#home"].active)) .navbar .container .navbar-brand{
+    color: #2b2424;
+}
+body:not(:has(a[href="#home"].active)) .navbar .container ul.navbar-nav li a {
+    color: #2b2424;
+}
+body:not(:has(a[href="#home"].active)) .navbar .container ul.navbar-nav li a.active{
+    color: var(--main-color);
+} 
+.navbar{
+    background-color: transparent;
+    transition: 0.3s ease-in-out;
+    -webkit-transition: 0.3s ease-in-out;
+    -moz-transition: 0.3s ease-in-out;
+    -ms-transition: 0.3s ease-in-out;
+    -o-transition: 0.3s ease-in-out;
+}
+.navbar .container .navbar-brand{
+    font-family: var(--font-one);
+    font-size: 2rem;
+    color: white;
+}
+.navbar .container ul.navbar-nav li a{
+    font-family: var(--font-one);
+    font-weight: 500;
+    font-size: 1.125rem;
+    color: white;
+}
+.navbar .container ul.navbar-nav li a.active{
+     font-family: var(--font-one);
+    font-weight: 500;
+    font-size: 1.125rem;
+    color: var(--main-color);
+}
+.navbar-nav .nav-link{
+    position: relative;
+    padding-bottom: 8px;
+}
+.navbar-nav .nav-link::after{
+    content: "";
+    position: absolute;
+    height: 2px;
+    bottom: 0;
+    left: 8px;
+    width: 0;
+    background-color: var(--main-color);
+}
+.navbar-nav .nav-link.active{
+    color:rgb(230, 95, 120);
+    transition: 0.3s ease-in-out;
+    -webkit-transition: 0.3s ease-in-out;
+    -moz-transition: 0.3s ease-in-out;
+    -ms-transition: 0.3s ease-in-out;
+    -o-transition: 0.3s ease-in-out;
+}
+.navbar-nav .nav-link.active::after{
+    width: 70%;
+    transition: 0.3s ease-in-out;
+    -webkit-transition: 0.3s ease-in-out;
+    -moz-transition: 0.3s ease-in-out;
+    -ms-transition: 0.3s ease-in-out;
+    -o-transition: 0.3s ease-in-out;
+}
+
+/* *home  */
+section.home{
+    background-image: linear-gradient(rgba(0, 0, 0, 0.8)), url("../images/header-bg.jpg");
+    background-attachment: fixed;
+    background-size: center center;
+    background-size: cover;
+    position: relative;
+}
+section.home h2{
+    font-family: var(--font-two);
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: white;
+}
+section.home h1{
+    font-family: var(--font-two);
+    font-size: 3.375rem;
+    font-weight: 600;
+    padding-right: 8px;
+    border-right: 3px solid #fff;
+    animation: blink 2s infinite;
+    -webkit-animation: blink 2s infinite;
+    width: fit-content;
+    color: white;
+}
+section.home h1::after{
+    content: "";
+    animation: typing 15s infinite steps(1);
+    -webkit-animation: typing 15s infinite steps(1);
+}
+@keyframes blink {
+  0%{
+    border-right: none;
+  }
+  25% {
+    border-right: 2px solid #fff;
+  }
+  50%{
+    border-right: none;
+  }
+  75%{
+    border-right: 2px solid #fff;
+  }
+  100% {
+    border-right: none;
+  }
+}
+@keyframes typing {
+  /* -------- Kerri Doe. -------- */
+  0%   { content: " K"; }
+  2%   { content: " Ke"; }
+  4%   { content: " Ker"; }
+  6%   { content: " Kerr"; }
+  8%   { content: " Kerri"; }
+  10%  { content: " Kerri D"; }
+  12%  { content: " Kerri Do"; }
+  14%  { content: " Kerri Doe"; }
+  15%  { content: " Kerri Doe."; }
+  16%  { content: " Kerri Do"; }
+  18%  { content: " Kerri D"; }
+  20%  { content: " Kerri"; }
+  22%  { content: " Kerr"; }
+  24%  { content: " Ker"; }
+  26%  { content: " Ke"; }
+  28%  { content: " K"; }
+
+  /* -------- A Graphic Designer. -------- */
+  30%  { content: " A"; }
+  32%  { content: " A G"; }
+  34%  { content: " A Gr"; }
+  36%  { content: " A Gra"; }
+  38%  { content: " A Grap"; }
+  40%  { content: " A Graph"; }
+  42%  { content: " A Graphi"; }
+  44%  { content: " A Graphic"; }
+  46%  { content: " A Graphic D"; }
+  48%  { content: " A Graphic De"; }
+  50%  { content: " A Graphic Des"; }
+  52%  { content: " A Graphic Desi"; }
+  54%  { content: " A Graphic Desig"; }
+  56%  { content: " A Graphic Design"; }
+  58%  { content: " A Graphic Designe"; }
+  60%  { content: " A Graphic Designer"; }
+  61%  { content: " A Graphic Designer."; }
+  62%  { content: " A Graphic Designe"; }
+  64%  { content: " A Graphic Design"; }
+  66%  { content: " A Graphic Desig"; }
+  68%  { content: " A Graphic Desi"; }
+  70%  { content: " A Graphic Des"; }
+  72%  { content: " A Graphic De"; }
+  74%  { content: " A Graphic D"; }
+  76%  { content: " A Graphic"; }
+  78%  { content: " A Graphi"; }
+  80%  { content: " A Grap"; }
+  81%  { content: " A Gra"; }
+  82%  { content: " A Gr"; }
+  83%  { content: " A G"; }
+  84%  { content: " A"; }
+
+  /* -------- Photographer. -------- */
+  85%  { content: " P"; }
+  86%  { content: " Ph"; }
+  87%  { content: " Pho"; }
+  88%  { content: " Photo"; }
+  89%  { content: " Photogr"; }
+  90%  { content: " Photogra"; }
+  91%  { content: " Photograp"; }
+  92%  { content: " Photograph"; }
+  93%  { content: " Photographe"; }
+  96%  { content: " Photographer"; }
+  97%  { content: " Photographer."; }
+  98%  { content: " Photograp"; }
+  99%  { content: " Photo"; }
+  100% { content: " p"; }
+}
+section.home p{
+    font-family: var(--font-one);
+    color:rgba(255, 255, 255, 0.75);
+    font-size: 1rem;
+    line-height: 1.8125rem;
+}
+section.home .content button {
+    border: 2px solid white;
+    color: white;
+    background-color: transparent;
+    font-family: var(--font-two);
+    font-weight: 600;
+    font-size: 1.125rem;
+    transition: 0.3s ease-in-out;
+    -webkit-transition: 0.3s ease-in-out;
+    -moz-transition: 0.3s ease-in-out;
+    -ms-transition: 0.3s ease-in-out;
+    -o-transition: 0.3s ease-in-out;
+}
+section.home .content button:hover{
+    color: black;
+    background-color: white;
+}
+section.home div.content div.scroll-down{
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    -webkit-transform: translateX(-50%);
+    -moz-transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    -o-transform: translateX(-50%);
+    animation: scroll-down 1.5s infinite ease-in-out alternate;
+    -webkit-animation: scroll-down 1.5s infinite ease-in-out alternate;
+}
+section.home div.content div.scroll-down a i{
+    padding: 12px;
+    width: 30px;
+    height: 60px;
+    border-radius: 50px;
+    -webkit-border-radius: 50px;
+    -moz-border-radius: 50px;
+    -ms-border-radius: 50px;
+    -o-border-radius: 50px;
+    border: 2px solid white;
+    position: relative;
+}
+section.home div.content div.scroll-down a i::after{
+    content: "";
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    -webkit-transform: translateX(-50%);
+    -moz-transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    -o-transform: translateX(-50%);
+    height: 12px;
+    width: 5px;
+    background-color: white;
+    border-radius: 40px;
+    -webkit-border-radius: 40px;
+    -moz-border-radius: 40px;
+    -ms-border-radius: 40px;
+    -o-border-radius: 40px;
+}
+@keyframes scroll-down{
+    0%{
+        bottom: 30px;
+    }
+    20%{
+        bottom: 60px;
+    }
+    40%{
+        bottom: 30px;
+    }
+    60%{
+        bottom: 45px;
+    }
+    80%{
+        bottom: 30px;
+    }
+    100%{
+        bottom: 30px;
+    }
+}
+/* * about section */
+section.about div.container div div.text h2{
+    font-family: var(--font-two);
+    font-size: 2rem;
+}
+section.about div.container div div.text h3{
+    font-size: 24px;
+}
+section.about div.container div div.text p{
+    color: rgb(108, 117, 125);
+    font-family: var(--font-one);
+}
+section.about div.container div div.text h3 span{
+    color: var(--main-color);
+}
+section.about div.container div div.image img{
+    border: 1px solid #DEE2E6 ;
+    padding: 4px;
+    border-radius: 6px;
+    -webkit-border-radius: 6px;
+    -moz-border-radius: 6px;
+    -ms-border-radius: 6px;
+    -o-border-radius: 6px;
+}
+section.about div.container div div.social ul li a svg{
+    padding: 10px;
+    color: black;
+    font-size: 20px;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    -ms-border-radius: 50%;
+    -o-border-radius: 50%;
+    border: 2px solid #DEE2E6;
+    transition: 0.3s ease-in-out;
+    -webkit-transition: 0.3s ease-in-out;
+    -moz-transition: 0.3s ease-in-out;
+    -ms-transition: 0.3s ease-in-out;
+    -o-transition: 0.3s ease-in-out;
+}
+section.about div.container div div.social ul li a svg:hover{
+    color: var(--main-color);
+    border-color: var(--main-color);
+}
+/* * Services section */
+section.services{
+    background-color: #F8F9FA;
+}
+section.services div.title h2{
+    font-family: var(--font-two);
+    color: rgb(33, 37, 41);
+    font-size: 2rem;
+}
+section.services div.title p{
+    font-family: var(--font-one);
+    color:rgb(108, 117, 125);
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 400;
+}
+section.services div.container .cards .serv .container{
+    border: 1px #cfcfcf82 solid ;
+    border-radius: 4px;
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    -ms-border-radius: 4px;
+    -o-border-radius: 4px;
+}
+section.services div.container .cards .serv .container svg{
+    color: var(--main-color);
+    font-size: 1.875rem;
+    padding-block: 15px;
+}
+section.services div.container .cards .serv .container h3{
+    font-size: 1.25rem;
+    font-family: var(--font-two);
+    color: rgb(33, 37, 41);
+    padding-block: 10px;
+    position: relative;
+    padding-bottom: 15px;
+}
+section.services div.container .cards .serv .container h3::after{
+    content: "";
+    position: absolute;
+    height: 2px;
+    background-color: var(--main-color);
+    width: 60px;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    -webkit-transform: translateX(-50%);
+    -moz-transform: translateX(-50%);
+    -ms-transform: translateX(-50%);
+    -o-transform: translateX(-50%);
+    transition: 0.3s ease-in-out;
+    -webkit-transition: 0.3s ease-in-out;
+    -moz-transition: 0.3s ease-in-out;
+    -ms-transition: 0.3s ease-in-out;
+    -o-transition: 0.3s ease-in-out;
+}
+section.services div.container .cards .serv:hover .container h3::after{
+    width: 80px;
+}
+section.services div.container .cards .serv .container p{
+    color: rgb(108, 117, 125);
+    font-family: var(--font-one);
+    font-size: 1rem;
+}
+/* *start hire section */
+section.hire .container h2{
+    font-family: var(--font-two);
+    font-size: 2rem;
+    color: rgb(33, 37, 41);
+    font-weight: 700;
+}
+section.hire .container button{
+    font-weight: 500;
+    border: none;
+    padding: 15px 20px;
+    background-color: var(--main-color);
+    color: white;
+    border-radius: 6px;
+    font-family: var(--font-one);
+    font-size: 0.875rem;
+    -webkit-border-radius: 6px;
+    -moz-border-radius: 6px;
+    -ms-border-radius: 6px;
+    -o-border-radius: 6px;
+    transition: background-color 0.3s ease-in-out;
+    -webkit-transition: background-color 0.3s ease-in-out;
+    -moz-transition: background-color 0.3s ease-in-out;
+    -ms-transition: background-color 0.3s ease-in-out;
+    -o-transition: background-color 0.3s ease-in-out;
+}
+section.hire .container button:hover{
+    background-color: rgb(194, 81, 102);
+}
+/* * end hire section */
+/* * start client section */
+section.client{
+    background-color: #F8F9FA;
+}
+section.client div.title h2{
+    font-family: var(--font-two);
+    color: rgb(33, 37, 41);
+    font-size: 2rem;
+}
+section.client div.title p{
+    font-family: var(--font-one);
+    color:rgb(108, 117, 125);
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 400;
+}
+section.client .carousel .carousel-inner .carousel-item svg{
+    font-size: 28px;
+    color: var(--main-color);
+}
+section.client .carousel .carousel-inner .carousel-item img{
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    padding: .25rem;
+    background-color: #fff;
+    border: 1px solid #dee2e6;
+
+}
+section.client .carousel .carousel-inner .carousel-item p.client-name{
+    font-family: var(--font-one);
+}
+.carousel-indicators [data-bs-target]{
+    background-color: var(--main-color);
+}
+/* * end client section */
+/* * start our-work */
+section.our-works div.title h2{
+    font-family: var(--font-two);
+    color: rgb(33, 37, 41);
+    font-size: 2rem;
+}
+section.our-works div.title p{
+    font-family: var(--font-one);
+    color:rgb(108, 117, 125);
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 400;
+}
+.nav-pills .nav-link{
+    color: black;
+    font-family: var(--font-one);
+    font-size: 14;
+    font-weight: 600;
+}
+.nav-pills .nav-link.active{
+    background-color: var(--main-color);
+    border-radius: 40px;
+    -webkit-border-radius: 40px;
+    -moz-border-radius: 40px;
+    -ms-border-radius: 40px;
+    -o-border-radius: 40px;
+    font-family: var(--font-one);
+    font-size: 14;
+    font-weight: 600;
+}
+section.our-works .cards .car .container{
+    position: relative;
+}
+section.our-works .cards .car .container .text {
+    background-color: rgba(0, 0, 0, 0.5);
+    position: absolute;
+    top: 150%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    -webkit-transform: translate(-50%, -50%);
+    -moz-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    -o-transform: translate(-50%, -50%);
+    color: white;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: 0.5s ease-in-out;
+    -webkit-transition: 0.5s ease-in-out;
+    -moz-transition: 0.5s ease-in-out;
+    -ms-transition: 0.5s ease-in-out;
+    -o-transition: 0.5s ease-in-out;
+}
+section.our-works .cards .car .container .text h2{
+    font-size: 1.125rem;
+    font-family: var(--font-two);
+    font-weight: 500;
+}
+section.our-works .cards .car .container .text p{
+    font-family: var(--font-one);
+    font-size: 1rem;
+    font-weight: 400;
+    color:rgba(255, 255, 255, 0.6)
+}
+section.our-works .cards .car:hover .container .text{
+    top: 50%;
+} 
+section.our-works .cards .car .container img{
+    transition: 0.7s ease-in-out;
+    -webkit-transition: 0.7s ease-in-out;
+    -moz-transition: 0.7s ease-in-out;
+    -ms-transition: 0.7s ease-in-out;
+    -o-transition: 0.7s ease-in-out;
+}
+section.our-works .cards .car:hover .container img{
+    transform: scale(1.3);
+    -webkit-transform: scale(1.3);
+    -moz-transform: scale(1.3);
+    -ms-transform: scale(1.3);
+    -o-transform: scale(1.3);
+}
+/* * end our-work */
+/* * start blog */
+section.blog{
+    background-color: #F8F9FA;
+}
+section.blog div.title h2{
+    font-family: var(--font-two);
+    color: rgb(33, 37, 41);
+    font-size: 2rem;
+}
+section.blog div.title p{
+    font-family: var(--font-one);
+    color:rgb(108, 117, 125);
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 400;
+}
+section.blog .container .cards .container .car .card-body h5{
+    font-family: var(--font-two);
+    color: rgb(33, 37, 41);
+    font-weight: 700;
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+section.blog .container .cards .container .car .card-body h6{
+    color: rgb(108, 117, 125);
+    font-weight: 500;
+    font-size: 1rem;
+    font-family: var(--font-one);
+}
+section.blog .container .cards .container .car .card-body h6 span{
+    color: var(--main-color);
+}
+section.blog .container .cards .container .car .card-body p{
+    color: rgb(108, 117, 125);
+    font-weight: 400;
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+}
+section.blog .container .cards .container .car .card-body a{
+    color: rgb(108, 117, 125);
+    font-weight: 700;
+    font-family: var(--font-one);
+    font-size: 1rem;
+    transition: 0.3s ease-in-out;
+    -webkit-transition: 0.3s ease-in-out;
+    -moz-transition: 0.3s ease-in-out;
+    -ms-transition: 0.3s ease-in-out;
+    -o-transition: 0.3s ease-in-out;
+}
+section.blog .container .cards .container .car .card-body a:hover{
+    color: #016AB9;
+}
+/* * end blog */
+
+/* * start contact-us */
+section.contact div.title h2{
+    font-family: var(--font-two);
+    color: rgb(33, 37, 41);
+    font-size: 2rem;
+}
+section.contact div.title p{
+    font-family: var(--font-one);
+    color:rgb(108, 117, 125);
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 400;
+}
+section.contact .cards .cont svg{
+    color: var(--main-color);
+    font-size: 26px;
+}
+section.contact .cards .cont h3{
+    font-family: var(--font-two);
+    color: rgb(33, 37, 41);
+    font-size: 18px;
+}
+section.contact .cards .cont p{
+    font-family: var(--font-one);
+    color: rgb(108, 117, 125);
+}
+section.contact form input,
+section.contact form textarea
+{
+    border: 2px #E0E0E0 solid;
+    padding-block: 10px;
+}
+section.contact form textarea{
+    resize: none;
+}
+section.contact form input:focus,
+section.contact form textarea:focus{
+    border-color: var(--main-color);
+    outline: none;
+    box-shadow: none;
+}
+section.contact form button {
+    background-color: var(--main-color);
+    color: white;
+    border: none;
+    transition: 0.3s ease-in-out;
+    -webkit-transition: 0.3s ease-in-out;
+    -moz-transition: 0.3s ease-in-out;
+    -ms-transition: 0.3s ease-in-out;
+    -o-transition: 0.3s ease-in-out;
+}
+section.contact form button:hover{
+    background-color: rgb(194, 81, 102);
+}
+/* * end contact-us */
+
+/* * start footer */
+footer div.container div.social ul li svg{
+    color: #ABABAB;
+    padding: 10px;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    -ms-border-radius: 50%;
+    -o-border-radius: 50%;
+    background-color: #313131;
+    transition: 0.3s ease-in-out;
+    -webkit-transition: 0.3s ease-in-out;
+    -moz-transition: 0.3s ease-in-out;
+    -ms-transition: 0.3s ease-in-out;
+    -o-transition: 0.3s ease-in-out;
+}
+footer div.container div.social ul li:hover svg{
+    color: var(--main-color);
+}
+footer div.container div.text p{
+    color: rgb(171, 171, 171);
+    font-size: 400;
+    font-size: 14px;
+}
+/* * end footer */
